@@ -1,0 +1,20 @@
+plugins { id 'net.neoforged.moddev' version '2.0.146' }
+group='io.github.brooswitminecraft';version='0.1.0'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+neoForge { version='21.1.250'; mods { sickosobservability { sourceSet sourceSets.main } } }
+dependencies { implementation project(':common') }
+tasks.withType(JavaCompile).configureEach { options.debugOptions.debugLevel='source,lines'; options.compilerArgs += ['-proc:none'] }
+tasks.named('jar').configure {
+    from project(':common').sourceSets.main.output
+    archiveFileName="sickos-observability-client-${version}.jar"
+    preserveFileTimestamps=false
+    reproducibleFileOrder=true
+}
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+tasks.register('clientProof', JavaExec) {
+    dependsOn testClasses
+    classpath=sourceSets.test.runtimeClasspath
+    mainClass='io.github.brooswitminecraft.observability.client.ClientProof'
+    args layout.buildDirectory.file('client-proof.json').get().asFile
+}

@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Apache-2.0"
+[[mods]]
+modId="sickosobservability"
+version="0.1.0"
+displayName="Sickos Observability Client"
+description="Optional client-only aggregate observations."

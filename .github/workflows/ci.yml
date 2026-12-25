@@ -1,0 +1,33 @@
+name: Build and verify side artifacts
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build client and dedicated server
+        run: ./gradlew --no-daemon --max-workers=2 sideArtifacts
+      - name: Verify local-only proof fixtures
+        run: ./gradlew --offline --no-daemon --max-workers=2 offlineProofs
+      - name: Validate physical-side isolation
+        run: python3 tools/verify-side-artifacts.py
+      - name: Rebuild and compare exact bytes
+        run: |
+          set -euo pipefail
+          sha256sum server/build/libs/sickos-observability-server-*.jar client/build/libs/sickos-observability-client-*.jar > /tmp/sickos-side-sha256.txt
+          ./gradlew --offline --no-daemon --max-workers=2 --rerun-tasks sideArtifacts
+          sha256sum -c /tmp/sickos-side-sha256.txt
+          python3 tools/verify-side-artifacts.py

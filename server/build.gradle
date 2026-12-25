@@ -1,0 +1,38 @@
+plugins { id 'net.neoforged.moddev' version '2.0.146' }
+group='io.github.brooswitminecraft';version='0.1.0'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+// Compiled against the 1.21.1 API baseline, then actually tested with pack runtime 21.1.268.
+neoForge { version='21.1.250'; mods { sickosobservability { sourceSet sourceSets.main } } }
+repositories { mavenCentral() }
+configurations { sdkRuntime { canBeResolved=true; canBeConsumed=false; exclude group:'org.apache.logging.log4j' } }
+dependencies {
+    implementation project(':common')
+    sdkRuntime 'com.launchdarkly:launchdarkly-java-server-sdk:7.17.3'
+    sdkRuntime 'com.launchdarkly:launchdarkly-java-server-sdk-observability:0.2.0'
+    sdkRuntime 'io.opentelemetry.instrumentation:opentelemetry-runtime-telemetry-java17:2.17.0-alpha'
+    sdkRuntime 'io.opentelemetry.instrumentation:opentelemetry-log4j-appender-2.17:2.17.0-alpha'
+    compileOnly files(configurations.sdkRuntime)
+}
+def sdkFolder=layout.buildDirectory.dir('sdk-runtime')
+tasks.register('stageSdk', Sync) {
+    from configurations.sdkRuntime
+    into sdkFolder
+}
+def serverOutput=layout.buildDirectory.file("libs/sickos-observability-server-${version}.jar")
+tasks.register('serverArtifact', Exec) {
+    dependsOn classes, ':common:classes', stageSdk
+    inputs.files(sourceSets.main.output.classesDirs, project(':common').sourceSets.main.output.classesDirs, sourceSets.main.output.resourcesDir, sdkFolder, rootProject.file('sdk-lock.json'), rootProject.file('tools/package-server.py'))
+    outputs.file(serverOutput)
+    commandLine 'python3',rootProject.file('tools/package-server.py'),rootProject.file('sdk-lock.json'),sdkFolder.get().asFile,serverOutput.get().asFile,
+        sourceSets.main.output.classesDirs.singleFile,project(':common').sourceSets.main.output.classesDirs.singleFile,sourceSets.main.output.resourcesDir
+}
+tasks.named('jar').configure { enabled=false }
+tasks.named('assemble').configure { dependsOn tasks.named('serverArtifact') }
+tasks.withType(JavaCompile).configureEach { options.debugOptions.debugLevel='source,lines'; options.compilerArgs += ['-proc:none'] }
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+tasks.register('configProof', JavaExec) {
+    dependsOn testClasses
+    classpath=sourceSets.test.runtimeClasspath
+    mainClass='io.github.brooswitminecraft.observability.ConfigFixture'
+}

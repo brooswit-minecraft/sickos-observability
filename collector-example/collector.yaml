@@ -1,0 +1,78 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 127.0.0.1:14318
+        max_request_body_size: 4194304
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 128
+    spike_limit_mib: 32
+  filter/allowlist:
+    error_mode: propagate
+    metric_conditions:
+      - 'resource.attributes["service.name"] != "sickos"'
+      - 'not IsMatch(metric.name, "^(jvm[.](class[.](count|loaded|unloaded)|cpu[.](context_switch|count|limit|recent_utilization|time)|gc[.]duration|memory[.](committed|limit|used|used_after_last_gc)|thread[.]count)|minecraft[.]server[.](chunks[.](loaded|generated)|tick[.](inclusive|native)[.]duration|ticks[.]completed|tps[.](observed|target))|dynamicatmosphere[.](sources[.]processed|work[.]remaining|pending[.]imports|material[.]moved))$")'
+      - 'datapoint.attributes["thread.name"] != nil'
+    log_conditions:
+      - 'resource.attributes["service.name"] != "sickos"'
+      - 'scope.name != "sickos.observability.safe"'
+      - 'log.body != "observability enabled" and not IsMatch(log.body, "^slow server tick; inclusive=[0-9.E+-]+ms native=[0-9.E+-]+ms$")'
+    trace_conditions:
+      - 'resource.attributes["service.name"] != "sickos"'
+      - 'scope.name != "sickos.minecraft"'
+      - 'span.name != "minecraft.server.tick.slow"'
+  transform/redact:
+    error_mode: propagate
+    metric_statements:
+      - context: resource
+        statements:
+          - delete_key(attributes, "highlight.project_id")
+          - delete_key(attributes, "launchdarkly.project_id")
+    log_statements:
+      - context: resource
+        statements:
+          - delete_key(attributes, "highlight.project_id")
+          - delete_key(attributes, "launchdarkly.project_id")
+    trace_statements:
+      - context: resource
+        statements:
+          - delete_key(attributes, "highlight.project_id")
+          - delete_key(attributes, "launchdarkly.project_id")
+exporters:
+  file/metrics:
+    path: /var/lib/sickos-observability/metrics.jsonl
+    rotation:
+      max_megabytes: 10
+      max_days: 2
+      max_backups: 3
+  file/logs:
+    path: /var/lib/sickos-observability/logs.jsonl
+    rotation:
+      max_megabytes: 10
+      max_days: 2
+      max_backups: 3
+  file/traces:
+    path: /var/lib/sickos-observability/traces.jsonl
+    rotation:
+      max_megabytes: 10
+      max_days: 2
+      max_backups: 3
+service:
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/allowlist, transform/redact]
+      exporters: [file/metrics]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/allowlist, transform/redact]
+      exporters: [file/logs]
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/allowlist, transform/redact]
+      exporters: [file/traces]

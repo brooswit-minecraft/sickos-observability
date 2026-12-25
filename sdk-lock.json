@@ -1,0 +1,90 @@
+{
+  "launchdarkly-java-server-sdk-7.17.3.jar": {
+    "coordinate": "com.launchdarkly:launchdarkly-java-server-sdk:7.17.3",
+    "sha256": "854dfdaad769be04fb03c36f7029159f38de8907c1a18e8829ddd0219497aeec"
+  },
+  "launchdarkly-java-server-sdk-observability-0.2.0.jar": {
+    "coordinate": "com.launchdarkly:launchdarkly-java-server-sdk-observability:0.2.0",
+    "sha256": "288b73a5eeda38c1491dbc19d0eacd5cf873e60b503f40c46aaad792d669b879"
+  },
+  "opentelemetry-api-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-api:1.51.0",
+    "sha256": "ed88c2876e5a525ccbb56eb918d7955797b9a245f113d50b9798d1634a90951d"
+  },
+  "opentelemetry-api-incubator-1.51.0-alpha.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-api-incubator:1.51.0-alpha",
+    "sha256": "e5d4a1c72e9dec78de8c6472c13625ebe6a1d47de6e0f1342ee53371d9688efa"
+  },
+  "opentelemetry-context-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-context:1.51.0",
+    "sha256": "df4e308883ef2a2f28415140c5629901f72223f9ec713063f93395cff11bf4a1"
+  },
+  "opentelemetry-exporter-common-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-exporter-common:1.51.0",
+    "sha256": "bb9da23b794e90caa8dcf172b853f2c7702a151bdbd8d2b91cbf61de214b9b40"
+  },
+  "opentelemetry-exporter-otlp-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-exporter-otlp:1.51.0",
+    "sha256": "03238f3a33524be52720d73263760f51b37271f2519a8e5d071b3df9ea1dfea9"
+  },
+  "opentelemetry-exporter-otlp-common-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-exporter-otlp-common:1.51.0",
+    "sha256": "c52f393c21703f3fd586b24920dc1c936b3b10850dd3e399f3a1f28bd9ab5ae3"
+  },
+  "opentelemetry-exporter-sender-jdk-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-exporter-sender-jdk:1.51.0",
+    "sha256": "e97e1cb0a44187dd9e5c6ce1e7cb4c02924c880e66de7763ea99ec3f228d2263"
+  },
+  "opentelemetry-instrumentation-api-2.17.0.jar": {
+    "coordinate": "io.opentelemetry.instrumentation:opentelemetry-instrumentation-api:2.17.0",
+    "sha256": "dc8fca46f354d90cc1ab1a198ec9b3171c50ab8447365d6be805743ecd30acdd"
+  },
+  "opentelemetry-instrumentation-api-incubator-2.17.0-alpha.jar": {
+    "coordinate": "io.opentelemetry.instrumentation:opentelemetry-instrumentation-api-incubator:2.17.0-alpha",
+    "sha256": "153157ce8f9ff45d6e30d9d29f58f971be9e91b75494ad45b79b2696cfca4b0a"
+  },
+  "opentelemetry-log4j-appender-2.17-2.17.0-alpha.jar": {
+    "coordinate": "io.opentelemetry.instrumentation:opentelemetry-log4j-appender-2.17:2.17.0-alpha",
+    "sha256": "a8a5d3af29184fbe444613b816646f224b130853bd23296e475d20003c8d042a"
+  },
+  "opentelemetry-log4j-context-data-2.17-autoconfigure-2.17.0-alpha.jar": {
+    "coordinate": "io.opentelemetry.instrumentation:opentelemetry-log4j-context-data-2.17-autoconfigure:2.17.0-alpha",
+    "sha256": "971e045e3a710e3481f05d8726dcd22ff9afca0b9c7d17da00b09efc77090314"
+  },
+  "opentelemetry-runtime-telemetry-java17-2.17.0-alpha.jar": {
+    "coordinate": "io.opentelemetry.instrumentation:opentelemetry-runtime-telemetry-java17:2.17.0-alpha",
+    "sha256": "8c9abacd6db37b7f4fbe4dc6d16dd68e0cc29914209afe3fc2a05d80f8960474"
+  },
+  "opentelemetry-runtime-telemetry-java8-2.17.0-alpha.jar": {
+    "coordinate": "io.opentelemetry.instrumentation:opentelemetry-runtime-telemetry-java8:2.17.0-alpha",
+    "sha256": "6e0db786bb42425492624f7128e26e418151eb53dfdee6f999caff30dbb42c46"
+  },
+  "opentelemetry-sdk-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-sdk:1.51.0",
+    "sha256": "728550e918f454661b4990521dc16a4a603f09d6a2840d44ac8191d6a09c5a91"
+  },
+  "opentelemetry-sdk-common-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-sdk-common:1.51.0",
+    "sha256": "0454b7e14f09dbae3817b85c1b89bfe9ad9f3ae87f1aa8508689567ea5599921"
+  },
+  "opentelemetry-sdk-extension-autoconfigure-spi-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-sdk-extension-autoconfigure-spi:1.51.0",
+    "sha256": "e910ce6aedb71cbb585dcf1666822c6dde47f46cbbc8dbf25b16f8c27eb56c34"
+  },
+  "opentelemetry-sdk-logs-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-sdk-logs:1.51.0",
+    "sha256": "841623859d6d3fb3035521cb665638d696b7845c8b7a65c9f48d667a0063b1e0"
+  },
+  "opentelemetry-sdk-metrics-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-sdk-metrics:1.51.0",
+    "sha256": "77d78294a5d9861565164999c1881e75abf5af98d6901ff4c6d6731ce169c31c"
+  },
+  "opentelemetry-sdk-trace-1.51.0.jar": {
+    "coordinate": "io.opentelemetry:opentelemetry-sdk-trace:1.51.0",
+    "sha256": "5300c485d63e425925600f2daa9e7bbd9f81bd28dfc14a62922d9f46150fe730"
+  },
+  "opentelemetry-semconv-1.34.0.jar": {
+    "coordinate": "io.opentelemetry.semconv:opentelemetry-semconv:1.34.0",
+    "sha256": "16b316ce2f38f7838e2d656274e48860c6d4747cf571ad7811dd302f2cd97681"
+  }
+}

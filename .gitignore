@@ -1,0 +1,10 @@
+.gradle/
+**/build/
+qa-sdk-runtime/
+qa-reproducible-server*.jar
+*.log
+*.jsonl
+.env
+.env.*
+config/
+run/

@@ -1,0 +1,2 @@
+tasks.register('sideArtifacts') { dependsOn ':server:serverArtifact', ':client:jar' }
+tasks.register('offlineProofs') { dependsOn ':common:apiProof', ':server:configProof', ':client:clientProof' }

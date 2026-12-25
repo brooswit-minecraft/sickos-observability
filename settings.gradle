@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        maven { url = uri('https://maven.neoforged.net/releases') }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name='sickos-observability'
+include 'common','server'
+// Client side is a separate artifact/source set; no server SDK on a physical client.
+
+include "client"
